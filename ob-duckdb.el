@@ -1886,8 +1886,9 @@ See Info node `(org) Results of Evaluation' for result types."
         (let* ((header (car lines))
                (_separator (nth 1 lines))
                (data (cddr lines)))
-          (cons (split-string header "|" t)
-                (mapcar (lambda (row) (split-string row "|" t)) data)))
+          `(,(split-string header "|" t)
+            hline
+            ,@(mapcar (lambda (row) (split-string row "|" t)) data)))
       result)))
 
 (defun org-babel-duckdb-display-buffer (output)
